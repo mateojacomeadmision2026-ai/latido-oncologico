@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Latido Oncológico: cuaderno interactivo y revista educativa en español para acompañar a un equipo oncológico, explorar tejidos, comprender casos humanos y descubrir tu vocación en ciencias de la salud."
+    />
+    <meta name="theme-color" content="#F7F4ED" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Latido Oncológico" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="apple-touch-icon" href="%BASE_URL%favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Latido Oncológico · Aprender a mirar y acompañar en oncología</title>
+    <script>
+      // Restaura rutas profundas redirigidas desde 404.html en GitHub Pages
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var redirected = params.get('p');
+        if (redirected) {
+          params.delete('p');
+          var base = window.location.pathname.replace(/\/$/, '');
+          var cleanPath = redirected.startsWith('/') ? redirected : '/' + redirected;
+          var extraQuery = params.toString();
+          var target =
+            base +
+            cleanPath +
+            (extraQuery
+              ? (cleanPath.indexOf('?') !== -1 ? '&' : '?') + extraQuery
+              : '') +
+            window.location.hash;
+          window.history.replaceState(null, '', target);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Latido Oncológico · Redirigiendo</title>
+    <script>
+      // Redirección SPA para subruta en GitHub Pages (/latido-oncologico/...)
+      (function () {
+        var l = window.location;
+        var pathSegmentsToKeep = l.pathname.indexOf('/latido-oncologico') === 0 ? 1 : 0;
+        var base = pathSegmentsToKeep
+          ? l.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/')
+          : '';
+        var route = l.pathname.slice(base.length);
+        l.replace(
+          l.protocol +
+            '//' +
+            l.hostname +
+            (l.port ? ':' + l.port : '') +
+            base +
+            '/?p=' +
+            encodeURIComponent(route + l.search) +
+            l.hash
+        );
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
